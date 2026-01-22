@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticker - Бегущая строка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000000;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        #ticker {
+            font-size: 48px;
+            font-weight: bold;
+            white-space: nowrap;
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            animation: scroll linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="ticker"></div>
+    
+    <script>
+        // Получаем текст из URL параметра
+        const urlParams = new URLSearchParams(window.location.search);
+        const text = urlParams.get('text') || 'MTOS - MT Operating System';
+        
+        const ticker = document.getElementById('ticker');
+        ticker.textContent = text;
+        
+        // Вычисляем длину текста для правильной скорости анимации
+        const textWidth = ticker.offsetWidth;
+        const screenWidth = window.innerWidth;
+        const totalDistance = screenWidth + textWidth;
+        
+        // Устанавливаем скорость анимации (чем больше расстояние, тем дольше)
+        const duration = (totalDistance / 100) * 2; // 100px в секунду
+        ticker.style.animationDuration = duration + 's';
+    </script>
+</body>
+</html>
+

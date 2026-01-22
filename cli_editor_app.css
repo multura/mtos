@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.cli-editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.cli-header {
+    background: #2d2d30;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3e3e42;
+    flex-shrink: 0;
+}
+
+.cli-title {
+    color: #4ec9b0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.cli-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    background: #3e3e42;
+    color: #cccccc;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #4e4e52;
+}
+
+.btn-save {
+    background: #0e639c;
+    color: white;
+}
+
+.btn-save:hover {
+    background: #1177bb;
+}
+
+.cli-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.cli-line-numbers {
+    background: #252526;
+    color: #858585;
+    padding: 10px 8px;
+    text-align: right;
+    font-size: 14px;
+    line-height: 1.6;
+    min-width: 50px;
+    user-select: none;
+    border-right: 1px solid #3e3e42;
+}
+
+.cli-editor {
+    flex: 1;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border: none;
+    padding: 10px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+.cli-footer {
+    background: #2d2d30;
+    padding: 8px 15px;
+    border-top: 1px solid #3e3e42;
+    font-size: 12px;
+    color: #858585;
+    flex-shrink: 0;
+}
+
+.cli-status {
+    display: flex;
+    gap: 20px;
+}
+
+.cli-status span {
+    display: inline-block;
+}

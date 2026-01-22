@@ -1,0 +1,82 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #ffffff;
+    color: #000000;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.nano-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.nano-header {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+    padding: 2px 5px;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.nano-title {
+    color: #000000;
+}
+
+.nano-body {
+    flex: 1;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.nano-editor {
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    outline: none;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    tab-size: 8;
+}
+
+.nano-footer {
+    background: #ffffff;
+    border-top: 2px solid #000000;
+    padding: 2px 5px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.nano-help {
+    display: flex;
+    gap: 15px;
+}
+
+.nano-help span {
+    font-weight: bold;
+    color: #0000ff;
+}
+
+.nano-status {
+    color: #000000;
+    font-weight: bold;
+}
