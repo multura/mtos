@@ -18,27 +18,111 @@ class MTOS {
     }
     
     private function initializeFileSystem() {
-        // Создаем базовую структуру файловой системы
+        // Создаем базовую структуру файловой системы с правами доступа и inode
+        $inodeCounter = 1;
+        
         $this->fileSystem = [
+            '/' => [
+                'type' => 'dir',
+                'content' => [],
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '755',
+                'owner' => 'root',
+                'group' => 'root',
+                'inode' => $inodeCounter++,
+                'size' => 4096
+            ],
+            '/proc' => [
+                'type' => 'dir',
+                'content' => [],
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '555',
+                'owner' => 'root',
+                'group' => 'root',
+                'inode' => $inodeCounter++,
+                'size' => 0,
+                'virtual' => true // Виртуальная файловая система
+            ],
+            '/sys' => [
+                'type' => 'dir',
+                'content' => [],
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '555',
+                'owner' => 'root',
+                'group' => 'root',
+                'inode' => $inodeCounter++,
+                'size' => 0,
+                'virtual' => true
+            ],
+            '/dev' => [
+                'type' => 'dir',
+                'content' => [],
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '755',
+                'owner' => 'root',
+                'group' => 'root',
+                'inode' => $inodeCounter++,
+                'size' => 4096,
+                'virtual' => true
+            ],
+            '/home' => [
+                'type' => 'dir',
+                'content' => [],
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '755',
+                'owner' => 'root',
+                'group' => 'root',
+                'inode' => $inodeCounter++,
+                'size' => 4096
+            ],
             '/home/user' => [
                 'type' => 'dir',
                 'content' => [],
-                'created' => date('Y-m-d H:i:s')
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '755',
+                'owner' => 'user',
+                'group' => 'user',
+                'inode' => $inodeCounter++,
+                'size' => 4096
             ],
             '/home/user/Documents' => [
                 'type' => 'dir',
                 'content' => [],
-                'created' => date('Y-m-d H:i:s')
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '755',
+                'owner' => 'user',
+                'group' => 'user',
+                'inode' => $inodeCounter++,
+                'size' => 4096
             ],
             '/home/user/Applications' => [
                 'type' => 'dir',
                 'content' => [],
-                'created' => date('Y-m-d H:i:s')
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '755',
+                'owner' => 'user',
+                'group' => 'user',
+                'inode' => $inodeCounter++,
+                'size' => 4096
             ],
             '/home/user/.mtosrc' => [
                 'type' => 'file',
                 'content' => '# MTOS Configuration File',
-                'created' => date('Y-m-d H:i:s')
+                'created' => date('Y-m-d H:i:s'),
+                'modified' => date('Y-m-d H:i:s'),
+                'permissions' => '644',
+                'owner' => 'user',
+                'group' => 'user',
+                'inode' => $inodeCounter++,
+                'size' => strlen('# MTOS Configuration File')
             ]
         ];
     }

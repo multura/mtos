@@ -5,6 +5,14 @@
  */
 session_start();
 
+// Проверяем, нужно ли показать экран загрузки
+$showBoot = !isset($_SESSION['mtos_booted']) && !isset($_GET['skip_boot']);
+if ($showBoot) {
+    $_SESSION['mtos_booted'] = true;
+    header('Location: boot.php');
+    exit;
+}
+
 // Инициализируем сессию для хранения файловой системы
 if (!isset($_SESSION['mtos_filesystem'])) {
     require_once __DIR__ . '/mtos.php';
@@ -196,6 +204,49 @@ if (!isset($_SESSION['mtos_filesystem'])) {
         
         .terminal-body::-webkit-scrollbar-thumb:hover {
             background: #4e4e52;
+        }
+        
+        /* Бегущая строка для ticker */
+        .ticker-line {
+            overflow: hidden;
+            white-space: nowrap;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            animation: ticker-scroll 15s linear infinite;
+            border: none;
+            outline: none;
+            background: transparent;
+        }
+        
+        @keyframes ticker-scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        
+        /* Просмотрщик изображений */
+        .image-viewer {
+            margin: 10px 0;
+            padding: 8px;
+            border: none;
+            background: #1e1e1e;
+            display: inline-block;
+        }
+        
+        .image-viewer-title {
+            font-size: 11px;
+            color: #cccccc;
+            margin-bottom: 4px;
+        }
+        
+        .image-viewer img {
+            max-width: 256px;
+            max-height: 256px;
+            image-rendering: pixelated;
+            display: block;
         }
     </style>
 </head>
@@ -443,6 +494,24 @@ if (!isset($_SESSION['mtos_filesystem'])) {
                             addOutputLine(data.output || 'Приложение закрыто.', 'terminal-output');
                         } else {
                             addOutputLine('Приложение не запущено.', 'terminal-error');
+                        }
+                    } else if (data.type === 'redirect') {
+                        // Перенаправление на другую страницу
+                        if (data.output) {
+                            addOutputLine(data.output, 'terminal-output');
+                        }
+                        setTimeout(() => {
+                            window.location.href = data.url;
+                        }, 500);
+                    } else if (data.type === 'music_player') {
+                        // Текстовый музыкальный плеер для CLI
+                        if (data.output) {
+                            addOutputLine(data.output, 'terminal-output');
+                        }
+                        // Если есть URL, создаем iframe с графическим плеером
+                        if (data.url) {
+                            let musicUrl = './awm/music_player.php?url=' + encodeURIComponent(data.url);
+                            createIframe(musicUrl, '600', '400', 'Музыкальный плеер', true, false, 'music');
                         }
                     } else {
                         // Обычный вывод
