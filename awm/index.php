@@ -11,6 +11,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AWM - Aslanix Desktop Manager</title>
+    <link rel="stylesheet" href="https://khang-nd.github.io/7.css/7.css">
     <style>
         * {
             margin: 0;
@@ -422,6 +423,21 @@ session_start();
                 <div class="icon-box">🎵</div>
                 <div class="icon-label">Музыка</div>
             </div>
+            
+            <div class="desktop-icon" onclick="openFileEditor()" id="iconEditor">
+                <div class="icon-box">✏️</div>
+                <div class="icon-label">Редактор</div>
+            </div>
+
+            <div class="desktop-icon" onclick="createFolderPrompt()" id="iconNewFolder">
+                <div class="icon-box">📂</div>
+                <div class="icon-label">Создать папку</div>
+            </div>
+
+            <div class="desktop-icon" onclick="openCalculator()" id="iconCalc">
+                <div class="icon-box">🧮</div>
+                <div class="icon-label">Калькулятор</div>
+            </div>
         </div>
     </div>
     
@@ -429,6 +445,20 @@ session_start();
     <div class="taskbar" id="taskbar">
         <div class="taskbar-start" onclick="toggleStartMenu()">
             <span>AWM</span>
+        </div>
+        <div id="startMenu" style="display:none; position: absolute; bottom: 60px; left: 10px; z-index:2000;">
+            <div class="card" style="min-width:220px;">
+                <div class="card__body">
+                    <h4>Пуск</h4>
+                    <ul style="list-style:none; padding:0; margin:0;">
+                        <li><button class="btn" onclick="openBrowser()">🌐 Браузер</button></li>
+                        <li><button class="btn" onclick="openFileManager()">📁 Файлы</button></li>
+                        <li><button class="btn" onclick="openTerminal()">&_ Терминал</button></li>
+                        <li><button class="btn" onclick="openFileEditor()">✏️ Редактор</button></li>
+                        <li><button class="btn" onclick="openCalculator()">🧮 Калькулятор</button></li>
+                    </ul>
+                </div>
+            </div>
         </div>
         <div class="taskbar-items" id="taskbarItems">
             <!-- Элементы задач будут добавлены динамически -->
@@ -485,7 +515,7 @@ session_start();
             <div id="terminalOutput" class="terminal-output"></div>
             <div class="terminal-input-line">
                 <span class="terminal-prompt" id="terminalPrompt">user@mtos:~$ </span>
-                <input type="text" class="terminal-input" id="terminalInput" autocomplete="off">
+                <textarea class="terminal-input" id="terminalInput" rows="1" autocomplete="off" style="resize:vertical; min-height:20px;"></textarea>
             </div>
         </div>
     </div>
@@ -510,6 +540,65 @@ session_start();
             </div>
             <div class="file-path" id="filePath">/home/user</div>
             <div class="file-list" id="fileList"></div>
+        </div>
+    </div>
+
+    <!-- Окно редактора файлов -->
+    <div class="window" id="fileEditorWindow">
+        <div class="window-header" onmousedown="startDrag(event, 'fileEditorWindow')">
+            <div class="window-title">
+                <span class="window-title-icon">✏️</span>
+                <span>Редактор файлов</span>
+            </div>
+            <div class="window-controls">
+                <div class="window-control" onclick="minimizeWindow('fileEditorWindow')" title="Свернуть">_</div>
+                <div class="window-control close" onclick="closeWindow('fileEditorWindow')" title="Закрыть">×</div>
+            </div>
+        </div>
+        <div class="window-body" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; gap:8px;">
+                <input id="editorFilePath" style="flex:1; padding:8px; background:transparent; border:1px solid rgba(60,60,60,0.4); color:#e0e0e0;" placeholder="Путь к файлу (например /home/user/file.txt)">
+                <button class="btn" onclick="loadFileToEditor()">Открыть</button>
+                <button class="btn" onclick="saveEditorFile()">Сохранить</button>
+            </div>
+            <textarea id="fileEditorArea" style="flex:1; width:100%; min-height:300px; padding:10px; background:#070707; color:#e0e0e0; border:1px solid rgba(60,60,60,0.4); font-family: monospace;"></textarea>
+        </div>
+    </div>
+
+    <!-- Окно калькулятора -->
+    <div class="window" id="calculatorWindow">
+        <div class="window-header" onmousedown="startDrag(event, 'calculatorWindow')">
+            <div class="window-title">
+                <span class="window-title-icon">🧮</span>
+                <span>Калькулятор</span>
+            </div>
+            <div class="window-controls">
+                <div class="window-control" onclick="minimizeWindow('calculatorWindow')" title="Свернуть">_</div>
+                <div class="window-control close" onclick="closeWindow('calculatorWindow')" title="Закрыть">×</div>
+            </div>
+        </div>
+        <div class="window-body">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <input id="calcDisplay" style="padding:12px; font-size:18px; text-align:right; background:#070707; color:#e0e0e0; border:1px solid rgba(60,60,60,0.4);">
+                <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:8px;">
+                    <button class="btn" onclick="calcAppend('7')">7</button>
+                    <button class="btn" onclick="calcAppend('8')">8</button>
+                    <button class="btn" onclick="calcAppend('9')">9</button>
+                    <button class="btn" onclick="calcOp('/')">÷</button>
+                    <button class="btn" onclick="calcAppend('4')">4</button>
+                    <button class="btn" onclick="calcAppend('5')">5</button>
+                    <button class="btn" onclick="calcAppend('6')">6</button>
+                    <button class="btn" onclick="calcOp('*')">×</button>
+                    <button class="btn" onclick="calcAppend('1')">1</button>
+                    <button class="btn" onclick="calcAppend('2')">2</button>
+                    <button class="btn" onclick="calcAppend('3')">3</button>
+                    <button class="btn" onclick="calcOp('-')">−</button>
+                    <button class="btn" onclick="calcAppend('0')">0</button>
+                    <button class="btn" onclick="calcAppend('.')">.</button>
+                    <button class="btn" onclick="calcEval()">=</button>
+                    <button class="btn" onclick="calcOp('+')">+</button>
+                </div>
+            </div>
         </div>
     </div>
     
@@ -542,12 +631,22 @@ session_start();
         loadSystemInfo();
         
         // Обработка ввода в терминале
-        document.getElementById('terminalInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
+        const terminalInputEl = document.getElementById('terminalInput');
+        terminalInputEl.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                executeCommand(this.value);
+                executeCommand(this.value.replace(/\n/g, ' '));
                 this.value = '';
+                this.style.height = '';
+            } else if (e.key === 'Enter' && e.shiftKey) {
+                // allow newline in textarea
+                e.stopPropagation();
             }
+        });
+        // auto-resize textarea
+        terminalInputEl.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
         });
         
         // Функции для работы с окнами
@@ -667,12 +766,25 @@ session_start();
             const taskbarItems = document.getElementById('taskbarItems');
             taskbarItems.innerHTML = '';
             
-            const windows = {
-                'terminalWindow': { name: 'Терминал', icon: '&gt;_' },
-                'fileManagerWindow': { name: 'Файлы', icon: '📁' },
-                'systemInfoWindow': { name: 'Система', icon: 'ℹ' },
-                'musicPlayerWindow': { name: 'Музыка', icon: '🎵' }
-            };
+        function createFolderPrompt() {
+            const name = prompt('Введите имя папки (в текущем каталоге):');
+            if (!name) return;
+            // Build full path in current directory
+            let folderPath = (currentPath === '/' ? '/' + name : currentPath + '/' + name);
+            const form = new FormData();
+            form.append('command', 'mkdir ' + folderPath);
+            fetch('../api.php', { method: 'POST', body: form })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Папка создана');
+                        loadFileList();
+                    } else {
+                        alert('Ошибка: ' + (data.error || 'ошибка'));
+                    }
+                })
+                .catch(e => alert('Ошибка: ' + e.message));
+        }"}]} PMID
             
             activeWindows.forEach(windowId => {
                 const win = windows[windowId];
@@ -697,9 +809,14 @@ session_start();
         }
         
         function toggleStartMenu() {
-            // Можно добавить меню пуск в будущем
+            const menu = document.getElementById('startMenu');
+            if (menu.style.display === 'none' || !menu.style.display) {
+                menu.style.display = 'block';
+            } else {
+                menu.style.display = 'none';
+            }
         }
-        
+
         // Функции для работы с терминалом
         function updatePrompt() {
             fetch('../api.php?action=getPrompt')
@@ -711,14 +828,14 @@ session_start();
         
         function executeCommand(command) {
             if (!command.trim()) return;
-            
+
             const output = document.getElementById('terminalOutput');
             const prompt = document.getElementById('terminalPrompt').textContent;
             output.textContent += prompt + command + '\n';
-            
+
             const formData = new FormData();
             formData.append('command', command);
-            
+
             fetch('../api.php', {
                 method: 'POST',
                 body: formData
@@ -727,10 +844,11 @@ session_start();
             .then(data => {
                 if (data.success) {
                     if (data.output) {
-                        // Удаляем HTML теги для текстового вывода
+                        // Сохраняем переносы строк из <br> и выводим через innerText
+                        let outHtml = (data.output || '').replace(/<br\s*\/?>(?=)/gi, '\n');
                         const div = document.createElement('div');
-                        div.innerHTML = data.output;
-                        const text = div.textContent || div.innerText || data.output;
+                        div.innerHTML = outHtml;
+                        const text = div.innerText || div.textContent || data.output;
                         output.textContent += text + '\n';
                     }
                     updatePrompt();
@@ -743,6 +861,113 @@ session_start();
                 output.textContent += 'Ошибка: ' + error.message + '\n';
                 output.scrollTop = output.scrollHeight;
             });
+        }
+
+        // Редактор файлов
+        function openFileEditor() {
+            const win = document.getElementById('fileEditorWindow');
+            win.classList.add('active');
+            win.style.left = '220px';
+            win.style.top = '120px';
+            win.style.width = '800px';
+            win.style.height = '520px';
+            win.style.zIndex = ++windowZIndex;
+            if (!activeWindows.includes('fileEditorWindow')) activeWindows.push('fileEditorWindow');
+            updateTaskbar(); updateDesktopIcons();
+        }
+
+        function loadFileToEditor() {
+            const path = document.getElementById('editorFilePath').value || '';
+            if (!path) return alert('Укажите путь к файлу');
+            const formData = new FormData();
+            formData.append('command', 'cat ' + path);
+            fetch('../api.php', { method: 'POST', body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success && data.output) {
+                        // Удаляем HTML и сохраняем текст
+                        const tmp = document.createElement('div');
+                        tmp.innerHTML = data.output.replace(/<br\s*\/?/gi, '\n');
+                        document.getElementById('fileEditorArea').value = tmp.innerText || tmp.textContent || '';
+                    } else {
+                        alert('Не удалось открыть файл: ' + (data.error || 'ошибка'));
+                    }
+                })
+                .catch(e => alert('Ошибка: ' + e.message));
+        }
+
+        function saveEditorFile() {
+            const path = document.getElementById('editorFilePath').value || '';
+            const content = document.getElementById('fileEditorArea').value || '';
+            if (!path) return alert('Укажите путь к файлу');
+            const form = new FormData();
+            form.append('file', path);
+            form.append('content', content);
+            fetch('../api.php?action=saveFile', { method: 'POST', body: form })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Файл сохранен');
+                        loadFileList();
+                    } else {
+                        alert('Ошибка сохранения: ' + (data.error || 'ошибка'));
+                    }
+                })
+                .catch(e => alert('Ошибка: ' + e.message));
+        }
+
+        function createFolderPrompt() {
+            const name = prompt('Введите имя папки (в текущем каталоге):');
+            if (!name) return;
+            // Используем команду mkdir через API
+            const form = new FormData();
+            form.append('command', 'mkdir ' + name);
+            fetch('../api.php', { method: 'POST', body: form })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Папка создана');
+                        loadFileList();
+                    } else {
+                        alert('Ошибка: ' + (data.error || 'ошибка'));
+                    }
+                })
+                .catch(e => alert('Ошибка: ' + e.message));
+        }
+
+        // Калькулятор
+        function openCalculator() {
+            const win = document.getElementById('calculatorWindow');
+            win.classList.add('active');
+            win.style.left = '260px';
+            win.style.top = '160px';
+            win.style.width = '320px';
+            win.style.height = '380px';
+            win.style.zIndex = ++windowZIndex;
+            if (!activeWindows.includes('calculatorWindow')) activeWindows.push('calculatorWindow');
+            updateTaskbar(); updateDesktopIcons();
+        }
+
+        function calcAppend(v) {
+            const d = document.getElementById('calcDisplay');
+            d.value = (d.value || '') + v;
+        }
+
+        function calcOp(op) {
+            const d = document.getElementById('calcDisplay');
+            d.value = (d.value || '') + op;
+        }
+
+        function calcEval() {
+            const d = document.getElementById('calcDisplay');
+            try {
+                // Небольшая безопасность: разрешаем только цифры и +-*/.()
+                if (!/^[0-9+\-*/().\s]+$/.test(d.value)) { alert('Недопустимое выражение'); return; }
+                const result = Function('return (' + d.value + ')')();
+                d.value = result;
+            } catch (e) {
+                alert('Ошибка вычисления');
+            }
         }
         
         // Функции для работы с файлами
@@ -808,11 +1033,11 @@ session_start();
                                     };
                                 } else {
                                     item.onclick = () => {
-                                        const terminalInput = document.getElementById('terminalInput');
-                                        terminalInput.value = 'cat ' + file.path;
-                                        executeCommand(terminalInput.value);
-                                        terminalInput.value = '';
-                                        openTerminal();
+                                        // Открыть файл в редакторе
+                                        document.getElementById('editorFilePath').value = file.path;
+                                        openFileEditor();
+                                        // Загружаем файл в редактор
+                                        setTimeout(() => loadFileToEditor(), 150);
                                     };
                                 }
                                 fileList.appendChild(item);
