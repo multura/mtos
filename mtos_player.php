@@ -30,12 +30,21 @@ class MTOSPlayer {
             'mpv' => $this->isCommandAvailable('mpv'),
             'ffmpeg' => $this->isCommandAvailable('ffmpeg'),
             'vlc' => $this->isCommandAvailable('cvlc'),
+            'python' => $this->isPythonAvailable(),
         ];
         
         $result['available'] = in_array(true, $result);
         $result['recommended'] = $this->getRecommendedPlayer();
         
         return $result;
+    }
+    
+    /**
+     * Проверяет наличие Python
+     */
+    private function isPythonAvailable() {
+        $pythonPath = file_exists(__DIR__ . '/mtos_player.py');
+        return $pythonPath && ($this->isCommandAvailable('python') || $this->isCommandAvailable('python3'));
     }
     
     /**
@@ -58,6 +67,9 @@ class MTOSPlayer {
         }
         if ($this->isCommandAvailable('cvlc')) {
             return 'vlc';
+        }
+        if ($this->isPythonAvailable()) {
+            return 'python';
         }
         return null;
     }
@@ -158,9 +170,26 @@ class MTOSPlayer {
                 return "ffplay -nodisp -autoexit $url";
             case 'vlc':
                 return "cvlc --play-and-exit $url";
+            case 'python':
+                $pythonCmd = $this->getPythonCommand();
+                $playerScript = escapeshellarg(__DIR__ . '/mtos_player.py');
+                return "$pythonCmd $playerScript play $url";
             default:
                 return "mpv $url";
         }
+    }
+    
+    /**
+     * Получает команду для запуска Python
+     */
+    private function getPythonCommand() {
+        if ($this->isCommandAvailable('python3')) {
+            return 'python3';
+        }
+        if ($this->isCommandAvailable('python')) {
+            return 'python';
+        }
+        return 'python';
     }
     
     /**

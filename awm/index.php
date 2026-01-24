@@ -408,6 +408,11 @@ session_start();
                 <div class="icon-label">Файлы</div>
             </div>
             
+            <div class="desktop-icon" onclick="openBrowser()" id="iconBrowser">
+                <div class="icon-box">🌐</div>
+                <div class="icon-label">Браузер</div>
+            </div>
+            
             <div class="desktop-icon" onclick="openSystemInfo()" id="iconSystem">
                 <div class="icon-box">ℹ</div>
                 <div class="icon-label">Система</div>
@@ -430,6 +435,23 @@ session_start();
         </div>
     </div>
     
+    <!-- Окно браузера -->
+    <div class="window" id="browserWindow">
+        <div class="window-header" onmousedown="startDrag(event, 'browserWindow')">
+            <div class="window-title">
+                <span class="window-title-icon">🌐</span>
+                <span>AWM Browser</span>
+            </div>
+            <div class="window-controls">
+                <div class="window-control" onclick="minimizeWindow('browserWindow')" title="Свернуть">_</div>
+                <div class="window-control close" onclick="closeWindow('browserWindow')" title="Закрыть">×</div>
+            </div>
+        </div>
+        <div class="window-body" style="padding: 0; overflow: hidden;">
+            <iframe src="browser.php" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
     <!-- Окно музыкального плеера -->
     <div class="window" id="musicPlayerWindow">
         <div class="window-header" onmousedown="startDrag(event, 'musicPlayerWindow')">
@@ -575,6 +597,21 @@ session_start();
             updateTaskbar();
             updateDesktopIcons();
             loadSystemInfo();
+        }
+        
+        function openBrowser() {
+            const window = document.getElementById('browserWindow');
+            window.classList.add('active');
+            window.style.left = '50px';
+            window.style.top = '50px';
+            window.style.width = '900px';
+            window.style.height = '600px';
+            window.style.zIndex = ++windowZIndex;
+            if (!activeWindows.includes('browserWindow')) {
+                activeWindows.push('browserWindow');
+            }
+            updateTaskbar();
+            updateDesktopIcons();
         }
         
         function openMusicPlayer() {
